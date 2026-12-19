@@ -1,0 +1,40 @@
+name: Deploy approved sandbox to GitHub Pages
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'Explicit approval: PUBLISH-SANDBOX'
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: ${{ inputs.confirmation == 'PUBLISH-SANDBOX' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --check site/config.js && node --check site/app.js && node qa/check.cjs
+      - run: |
+          node -e 'const fs=require("node:fs"),vm=require("node:vm"),c={window:{}};vm.runInNewContext(fs.readFileSync("site/config.js","utf8"),c);if(c.window.UAGZ_CONFIG.mode!=="sandbox"||c.window.UAGZ_CONFIG.registrationEnabled!==false) process.exit(1)'
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy sandbox
+        id: deployment
+        uses: actions/deploy-pages@v4
