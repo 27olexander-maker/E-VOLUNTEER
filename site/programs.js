@@ -1,0 +1,92 @@
+// UAGZ — програми для лендингу (завдання №37, 21.12.2026).
+// Українські тексти — дослівно із затверджених макетів 04.1–04.3 і 05 та з
+// «00. Pxx – Konzeptionelle Programmgrundlage (DE-UA)» (стан 08.12.2026).
+// Німецька редакція потребує окремої звірки. Коди програм на сторінці не виводяться.
+'use strict';
+window.UAGZ_PROGRAMS = Object.freeze({
+ // Напрями анкети E-VOLUNTEER (точні значення варіантів у формі, поле «У яких напрямах…»).
+ active: [
+  {id:'sprachcafe', code:'P02', img:'img/p-sprachcafe.jpg',
+   direction:'Bildung und Sprachcafé / Освіта та Sprachcafé',
+   title:{uk:'Мовна інтеграція', de:'Sprachliche Integration'},
+   sub:{uk:'Sprachcafé', de:'Sprachcafé'},
+   text:{uk:'Допомагаємо українцям подолати мовний бар’єр, активізувати свої знання та впевнено спілкуватися німецькою мовою в повсякденному житті.',
+         de:'Wir helfen Ukrainerinnen und Ukrainern, die Sprachbarriere zu überwinden, ihr Wissen zu aktivieren und im Alltag sicher Deutsch zu sprechen.'},
+   alt:{uk:'Ілюстрація: розмовна практика німецькою за столом', de:'Illustration: Deutsch-Gesprächspraxis am Tisch'},
+   roles:[
+    {id:'lead', uk:'Керівник програми', de:'Programmleitung'},
+    {id:'trainer', uk:'Тренер німецької мови', de:'Deutschtrainer/in'},
+    {id:'groups', uk:'Координатор навчальних груп', de:'Koordination der Lerngruppen'},
+    {id:'marketing', uk:'Маркетолог', de:'Marketing'}]},
+  {id:'beruf', code:'P01', img:'img/p-beruf.jpg',
+   direction:'Employment and career / Працевлаштування та кар’єра',
+   title:{uk:'Професійна інтеграція', de:'Berufliche Integration'},
+   sub:{uk:'Berufliche Integration', de:'Arbeitsmarkt und Selbstständigkeit'},
+   text:{uk:'Сприяємо професійній реалізації українців, підготовці до виходу на швейцарський ринок праці та досягненню економічної самостійності.',
+         de:'Wir fördern die berufliche Entfaltung von Ukrainerinnen und Ukrainern, die Vorbereitung auf den Schweizer Arbeitsmarkt und das Erreichen wirtschaftlicher Selbstständigkeit.'},
+   alt:{uk:'Ілюстрація: консультація щодо працевлаштування', de:'Illustration: Beratungsgespräch zur Stellensuche'},
+   roles:[
+    {id:'lead', uk:'Керівник програми', de:'Programmleitung'},
+    {id:'hr', uk:'HR-спеціаліст', de:'HR-Fachperson'},
+    {id:'analyst', uk:'Аналітик ринку праці', de:'Arbeitsmarktanalyse'},
+    {id:'employers', uk:'Менеджер із роботи з роботодавцями', de:'Arbeitgeberbeziehungen'}]},
+  {id:'theater', code:'P05', img:'img/p-theater.jpg',
+   direction:'Familien-, Kinder- und Jugendbereich / Сімейний, дитячий і молодіжний напрям',
+   title:{uk:'Театральне мистецтво для підлітків', de:'Theater für Jugendliche'},
+   sub:{uk:'Theater für Jugendliche', de:'Improvisation und Bühne'},
+   text:{uk:'На репетиціях підлітки імпровізують, пробують себе в різних ролях і разом створюють вистави українською мовою.',
+         de:'In den Proben improvisieren Jugendliche, probieren verschiedene Rollen aus und erarbeiten gemeinsam Theaterstücke in ukrainischer Sprache.'},
+   alt:{uk:'Ілюстрація: весела театральна імпровізація підлітків', de:'Illustration: fröhliche Theaterimprovisation von Jugendlichen'},
+   roles:[
+    {id:'lead', uk:'Керівник програми', de:'Programmleitung'},
+    {id:'director', uk:'Режисер', de:'Regie'},
+    {id:'events', uk:'Координатор заходів', de:'Veranstaltungskoordination'},
+    {id:'pr', uk:'PR-менеджер', de:'PR-Management'}]}
+ ],
+ // №05 — порядок зліва направо за рядами.
+ waiting: [
+  {id:'sport', code:'P03', img:'img/w-sport.jpg', direction:'Sport und Gesundheit / Спорт і здоров’я',
+   title:{uk:'Спорт і рух', de:'Sport und Bewegung'},
+   full:{uk:'Спорт та фізична активність', de:'Sport und Bewegung'},
+   goal:{uk:'Сприяння фізичному, психосоціальному та мовному розвитку через спорт і фізичну активність, а також подолання соціальних бар\'єрів інтеграції через спільну спортивну діяльність.',
+         de:'Förderung der körperlichen, psychosozialen und sprachlichen Entwicklung durch Sport und Bewegung sowie Abbau sozialer Integrationsbarrieren durch gemeinschaftliche sportliche Aktivitäten.'},
+   what:{uk:'Спільна спортивна та рухова діяльність; практична комунікація, соціальні контакти, впевненість у власних силах та командна взаємодія. Проєкт «Впевненість у воді»: навички плавання й безпека на воді.',
+         de:'Gemeinschaftliche Sport- und Bewegungsangebote; praktische Kommunikation, soziale Kontakte, Selbstvertrauen und Teamfähigkeit. Projekt Wasservertrauen: Schwimmkompetenz und Wassersicherheit.'}},
+  {id:'heritage', code:'P04', img:'img/w-heritage.jpg', direction:'',
+   title:{uk:'Культурна спадщина', de:'Kulturerbe'},
+   full:{uk:'Культурна спадщина та міжкультурний діалог', de:'Kulturerbe und interkultureller Dialog'},
+   goal:{uk:'Збереження та популяризація української культурної спадщини з метою розвитку культурної освіти, міжкультурного взаєморозуміння, суспільної інтеграції та збагачення культурного життя Швейцарії.',
+         de:'Bewahrung und Vermittlung des ukrainischen Kulturerbes zur Förderung kultureller Bildung, interkultureller Verständigung und gesellschaftlicher Integration sowie zur Bereicherung des kulturellen Lebens in der Schweiz.'},
+   what:{uk:'Виставки, культурно-освітні заходи, спільна культурна діяльність, поширення знань та мовна практика. Центральний проєкт — Український музей Цюріха.',
+         de:'Ausstellungen, kulturelle Bildungsangebote, gemeinsame kulturelle Tätigkeiten, Wissensvermittlung und Sprachpraxis. Leitprojekt: Ukrainisches Museum Zürich.'}},
+  {id:'family', code:'P06', img:'img/w-family.jpg', direction:'Familien-, Kinder- und Jugendbereich / Сімейний, дитячий і молодіжний напрям',
+   title:{uk:'Підтримка сімей', de:'Familienförderung'},
+   full:{uk:'Підтримка розвитку сімей та соціальна інтеграція', de:'Familienförderung und soziale Integration'},
+   goal:{uk:'Зміцнення сімейних ресурсів та подолання психосоціальних і соціальних бар\'єрів інтеграції через міжпоколіннєву взаємодію, мовну практику, формування соціальних зв\'язків і взаємну підтримку з метою забезпечення справедливої рівності можливостей та зміцнення суспільної згуртованості у Швейцарії.',
+         de:'Stärkung familiärer Ressourcen und Abbau psychosozialer und sozialer Integrationshemmnisse durch generationenübergreifende Begegnungen, Sprachpraxis, soziale Vernetzung und gegenseitige Unterstützung zur Förderung der Chancengerechtigkeit und des gesellschaftlichen Zusammenhalts in der Schweiz.'},
+   what:{uk:'Сімейні зустрічі, спільна діяльність, мовна практика, взаємна підтримка та орієнтація в освітніх і соціальних програмах. Проєкт «Родинне коло».',
+         de:'Familienbegegnungen, gemeinsame Aktivitäten, Sprachpraxis, gegenseitige Unterstützung und Orientierung zu Bildungs- und Sozialangeboten. Projekt Familienkreis «Rodynne Kolo».'}},
+  {id:'food', code:'P07', img:'img/w-food.jpg', direction:'Humanitäre Hilfe / Гуманітарна допомога',
+   title:{uk:'Продовольча допомога', de:'Lebensmittelhilfe'},
+   full:{uk:'Порятунок продуктів харчування та продовольча допомога', de:'Lebensmittelrettung und Lebensmittelhilfe'},
+   goal:{uk:'Запобігання харчовим відходам, безоплатна продовольча допомога відповідно до потреб та сприяння мовній і соціальній інтеграції через добровільну суспільно корисну діяльність на благо швейцарського суспільства.',
+         de:'Vermeidung von Lebensmittelverschwendung, bedarfsgerechte und unentgeltliche Lebensmittelhilfe sowie Förderung der sprachlichen und sozialen Integration durch freiwilliges gemeinwohlorientiertes Engagement zum Nutzen der Schweizer Gesellschaft.'},
+   what:{uk:'Порятунок придатних до споживання надлишкових продуктів, безоплатне передавання відповідно до потреб, добровільна участь та соціальна взаємодія. Проєкт «Їжа з любов\'ю».',
+         de:'Rettung genusstauglicher überschüssiger Lebensmittel, bedarfsgerechte kostenlose Weitergabe, freiwillige Mitwirkung und soziale Begegnung. Projekt Mahlzeit mit Herz.'}},
+  {id:'music', code:'P08', img:'img/w-music.jpg', direction:'',
+   title:{uk:'Музика й культура', de:'Musik und Kultur'},
+   full:{uk:'Музика та культурна взаємодія', de:'Musik und kulturelle Begegnung'},
+   goal:{uk:'Подолання мовних та психосоціальних бар\'єрів через спільне музикування, реалізація музичного і творчого потенціалу, розвиток соціальних зв\'язків та міжкультурного взаєморозуміння, збагачення культурного життя Швейцарії.',
+         de:'Abbau sprachlicher und psychosozialer Barrieren durch gemeinsames Musizieren, Entfaltung musikalischer und kreativer Potenziale, Förderung sozialer Vernetzung und interkultureller Verständigung sowie Bereicherung des kulturellen Lebens in der Schweiz.'},
+   what:{uk:'Спільне музикування, вокальна та за можливості інструментальна діяльність, пісні німецькою й українською мовами, ансамблева взаємодія та публічні виступи. Проєкт «Перлини України — пісні зустрічей».',
+         de:'Gemeinsames Musizieren, vokale und gegebenenfalls instrumentale Aktivitäten, deutsch- und ukrainischsprachige Lieder, Ensemblearbeit und öffentliche Auftritte. Projekt Perlen der Ukraine – Lieder der Begegnung.'}},
+  {id:'ecology', code:'P09', img:'img/w-ecology.jpg', direction:'',
+   title:{uk:'Екологія', de:'Umwelt'},
+   full:{uk:'Довкілля та суспільне благо', de:'Umwelt und Gemeinwohl'},
+   goal:{uk:'Захист і збереження природного середовища та громадських просторів через волонтерську діяльність, розвиток екологічної відповідальності та реалізацію індивідуального потенціалу для принесення безпосередньої користі швейцарському суспільству.',
+         de:'Schutz und Erhaltung natürlicher und öffentlich genutzter Lebensräume durch freiwilliges Engagement, Förderung ökologischer Verantwortung und Entfaltung individueller Potenziale zum unmittelbaren Nutzen der Schweizer Gesellschaft.'},
+   what:{uk:'Добровільна суспільно корисна природоохоронна діяльність, практична мовна комунікація, соціальні контакти та екологічна освіта. Проєкт StickPure: збирання недопалків і дрібних відходів, зокрема для захисту водойм і громадських просторів.',
+         de:'Freiwillige gemeinwohlorientierte Umweltaktivitäten, praktische Sprachkommunikation, soziale Kontakte und Umweltbildung. Projekt StickPure: Sammlung von Zigarettenstummeln und Kleinabfällen, insbesondere zum Schutz von Gewässern und öffentlichen Räumen.'}}
+ ],
+ leadRole:{id:'lead', uk:'Керівник програми', de:'Programmleitung'}
+});

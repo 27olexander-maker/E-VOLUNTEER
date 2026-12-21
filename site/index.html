@@ -1,7 +1,52 @@
-<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light"><title>UAGZ · Volunteer Hub</title><link rel="stylesheet" href="styles.css"><script src="config.js" defer></script><script src="app.js" defer></script></head>
-<body><header class="top"><a href="#main" class="brand" aria-label="UAGZ"><span class="logo">U</span><span>UAGZ <small>Volunteer Hub</small></span></a><nav aria-label="Language"><button id="uk" type="button" aria-pressed="true">UA</button><button id="de" type="button" aria-pressed="false">DE</button></nav></header>
-<main id="main"><section class="hero"><div><p class="location" data-i="location">Цюрих · Швейцарія</p><h1 data-i="title">Твій час.<br>Спільна справа.</h1><p class="intro" data-i="intro">Долучайся до Українського інтеграційного та громадського центру Цюриха (UAGZ). Допоможи спільноті своїми знаннями та вміннями.</p><a id="apply" class="cta" aria-disabled="true" tabindex="-1" data-i="apply">Стати волонтером</a><p id="status" class="status" role="status" data-i="status">Тестова версія. Реєстрація поки вимкнена.</p></div><aside class="highlight"><span class="small" data-i="focus">Волонтерський центр</span><h2 data-i="focusTitle">Знайди свою роль</h2><p data-i="focusText">Аналітика, комунікації, партнерства, організація заходів, адміністрація, IT та логістика.</p></aside></section>
-<section class="section"><h2 data-i="areas">Напрями діяльності</h2><div class="cards"><article><h3 data-i="a1">Інтеграція та мова</h3><p data-i="p1">Освіта, практика німецької та професійна інтеграція.</p></article><article><h3 data-i="a2">Культура і спільнота</h3><p data-i="p2">Культурні події, діалог та підтримка програм.</p></article><article><h3 data-i="a3">Організаційна підтримка</h3><p data-i="p3">Аналітика, комунікації, партнерства та цифрові процеси.</p></article></div></section>
-<section class="section steps"><h2 data-i="steps">Як долучитися</h2><ol><li data-i="s1">Заповни єдину анкету UAGZ.</li><li data-i="s2">Узгодь напрям і роль.</li><li data-i="s3">Після оформлення отримай перше завдання.</li></ol></section>
-<section class="section links"><h2 data-i="info">Інформація перед реєстрацією</h2><a id="privacy" aria-disabled="true" tabindex="-1" data-i="privacy">Політика конфіденційності</a><a id="code" aria-disabled="true" tabindex="-1" data-i="code">Кодекс волонтера</a><p data-i="notice">Подання анкети не є автоматичним допуском до діяльності.</p></section></main>
-<footer><span>Ukrainisches Integrations- und Gemeinschaftszentrum Zürich Verein · UAGZ</span><a href="https://volunteer.ua-zurich.ch/" rel="noopener noreferrer">volunteer.ua-zurich.ch</a></footer></body></html>
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light"><title>UAGZ · Ukrainisches Integrations- und Gemeinschaftszentrum Zürich</title><link rel="stylesheet" href="styles.css"><script src="config.js" defer></script><script src="programs.js" defer></script><script src="vacancies.js" defer></script><script src="app.js" defer></script></head>
+<body>
+<header class="top"><div class="wrap topin"><a href="#main" class="brand" aria-label="UAGZ — Ukrainisches Integrations- und Gemeinschaftszentrum Zürich"><span class="brand-mark">UAGZ</span><span class="brand-name">Ukrainisches<br>Integrations- und<br>Gemeinschaftszentrum<br>Zürich</span></a><nav class="lang" aria-label="Sprache / Мова"><button id="uk" type="button" aria-pressed="true">UA</button><button id="de" type="button" aria-pressed="false">DE</button></nav></div></header>
+<main id="main">
+
+<!-- 01 Головний екран -->
+<section class="hero dark" id="s01" aria-labelledby="h01"><div class="wrap heroin"><div class="herotext">
+<p class="kicker yellow" data-i="heroKicker">УКРАЇНСЬКИЙ ЦЕНТР ІНТЕГРАЦІЇ</p>
+<h1 id="h01"><span data-i="heroT1">Реалізуймо свій потенціал</span> <span class="yellow" data-i="heroT2">у Швейцарії разом!</span></h1>
+<p class="lead" data-i="heroLead">Знайомся з людьми, застосовуй свій досвід і створюй разом із командою UAGZ програми для українців у Цюриху!</p>
+<div class="btns"><a class="btn btn-y" href="#s04" data-i="btnChoose">Обрати програму ↓</a><button type="button" class="btn btn-o" data-open-catalog data-i="btnVacancies">Переглянути вакансії →</button></div>
+</div><figure class="herofig"><img src="img/hero.jpg" width="941" height="712" alt="" data-alt="altHero" fetchpriority="high"></figure></div></section>
+
+<!-- 02 Обери свій формат участі -->
+<section class="sec" id="s02" aria-labelledby="h02"><div class="band dark"><div class="wrap"><h2 id="h02" class="big"><span data-i="fmtT1">Обери свій</span> <span class="yellow" data-i="fmtT2">формат участі</span></h2></div></div>
+<div class="wrap split"><figure class="photo"><img src="img/format.jpg" width="911" height="350" alt="" data-alt="altFormat" loading="lazy"></figure>
+<div><ul class="formats">
+<li><svg class="ico" viewBox="0 0 48 32" aria-hidden="true"><circle cx="10" cy="8" r="5"/><circle cx="24" cy="6" r="5"/><circle cx="38" cy="8" r="5"/><path d="M2 30c0-7 4-11 8-11s6 2 7 4M17 30c0-9 3-13 7-13s7 4 7 13M31 23c1-2 3-4 7-4s8 4 8 11"/></svg><div><h3 data-i="f1h">Волонтерство</h3><p class="de-sub">Freiwilligenarbeit</p><p data-i="f1p">Зустрічай учасників Sprachcafé або допомагай готувати театральні вистави.</p><p class="note" data-i="f1n">Без оплати</p></div></li>
+<li><svg class="ico" viewBox="0 0 48 32" aria-hidden="true"><circle cx="10" cy="7" r="4.5"/><circle cx="24" cy="5" r="4.5"/><circle cx="38" cy="7" r="4.5"/><path d="M4 18c1-4 4-5 6-5s4 1 5 3M17 16c1-4 4-5 7-5s6 1 7 5M33 16c1-2 3-3 5-3s5 1 6 5M2 31l6-12h32l6 12z"/></svg><div><h3 data-i="f2h">Робота у правлінні</h3><p class="de-sub">Ehrenamtliche Vorstandstätigkeit</p><p data-i="f2p">Визначай пріоритети UAGZ і плануй розвиток програм разом із командою.</p><p class="note" data-i="f2n">Виборна роль · на громадських засадах</p></div></li>
+<li><svg class="ico" viewBox="0 0 48 32" aria-hidden="true"><rect x="4" y="8" width="40" height="22" rx="3"/><path d="M17 8V4h14v4M4 17h40M21 15h6v5h-6z"/></svg><div><h3 data-i="f3h">Офіційне працевлаштування</h3><p class="de-sub">Anstellung bei UAGZ</p><p data-i="f3p">Координуй програму або керуй командою за трудовим договором.</p><p class="note" data-i="f3n">За наявності оплачуваних вакансій</p></div></li>
+</ul><button type="button" class="btn btn-y wide" data-open-catalog data-i="btnVacancies">Переглянути вакансії →</button></div></div></section>
+
+<!-- 03 Участь у програмах UAGZ -->
+<section class="sec" id="s03" aria-labelledby="h03"><div class="band dark2"><div class="wrap"><p class="eyebrow" data-i="expKicker">УЧАСТЬ У ПРОГРАМАХ UAGZ</p><h2 id="h03" class="big"><span data-i="expT1">Твій досвід важливий</span> <span class="yellow" data-i="expT2">для нашої спільноти</span></h2></div></div>
+<div class="wrap split"><figure class="photo"><img src="img/experience.jpg" width="910" height="386" alt="" data-alt="altExp" loading="lazy"></figure>
+<div><ul class="benefits">
+<li><h3 data-i="b1h">Знайди своє коло</h3><p data-i="b1p">Знайомся з людьми, які поділяють твої інтереси. Спілкуйся українською та практикуй німецьку.</p></li>
+<li><h3 data-i="b2h">Застосуй свої знання</h3><p data-i="b2p">Допоможи комусь підготуватися до співбесіди, проведи мовну зустріч або організуй подію.</p></li>
+<li><h3 data-i="b3h">Впливай на життя громади</h3><p data-i="b3p">Запропонуй ідею, збери команду й разом створіть програму, якої бракує українцям у Цюриху.</p></li>
+<li><h3 data-i="b4h">Відкривай нові перспективи</h3><p data-i="b4p">Спробуй себе в новій ролі, здобувай досвід у Швейцарії та знаходь партнерів для спільних проєктів чи власної справи.</p></li>
+</ul><a class="btn btn-y wide" href="#s04" data-i="btnChoose2">Обрати програму →</a></div></div></section>
+
+<!-- 04 Активні програми -->
+<section class="sec" id="s04" aria-labelledby="h04" tabindex="-1"><div class="wrap"><h2 id="h04" class="mid" data-i="actH">Наші активні програми</h2><p class="sublead" data-i="actP">Обери напрям, у якому хочеш реалізувати свій потенціал разом із нами.</p>
+<div class="programs" id="programs"></div>
+<p class="center"><button type="button" class="linkbtn" data-open-catalog data-i="allVac">Переглянути всі вакансії →</button></p></div></section>
+
+<!-- 05 Програми, що очікують на запуск -->
+<section class="sec" id="s05" aria-labelledby="h05"><div class="band dark2"><div class="wrap"><p class="eyebrow"><span data-i="waitK1">ПРОГРАМИ UAGZ</span> <span class="dash" aria-hidden="true"></span> <span data-i="waitK2">ОЧІКУЮТЬ НА ЗАПУСК</span></p><h2 id="h05" class="big"><span data-i="waitT1">Стань тим, хто</span> <span class="yellow" data-i="waitT2">розпочне!</span></h2><p class="lead" data-i="waitP">У нас є ідеї та підготовлені програми. Можливо, саме твого досвіду та лідерства бракує для їхнього запуску.</p></div></div>
+<div class="wrap"><div class="waiting" id="waiting"></div><button type="button" class="btn btn-y wide" id="leadBtn" data-i="leadBtn">Хочу очолити програму →</button></div></section>
+
+<!-- 06 Як долучитися -->
+<section class="section steps" id="s06"><div class="wrap"><h2 data-i="steps">Як долучитися</h2><ol><li data-i="s1">Заповни єдину анкету UAGZ.</li><li data-i="s2">Узгодь напрям і роль.</li><li data-i="s3">Після оформлення отримай перше завдання.</li></ol></div></section>
+
+<!-- 07 Інформація перед реєстрацією -->
+<section class="section links" id="s07"><div class="wrap"><h2 data-i="info">Інформація перед реєстрацією</h2><div class="doclinks"><a id="privacy" aria-disabled="true" tabindex="-1" data-i="privacy">Політика конфіденційності</a><a id="code" aria-disabled="true" tabindex="-1" data-i="code">Кодекс волонтера</a></div><p data-i="notice">Подання анкети не є автоматичним допуском до діяльності.</p></div></section>
+</main>
+<footer><div class="wrap footin"><span>Ukrainisches Integrations- und Gemeinschaftszentrum Zürich Verein · UAGZ</span><a href="https://volunteer.ua-zurich.ch/" rel="noopener noreferrer">volunteer.ua-zurich.ch</a></div></footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle"><div class="dlgbar"><button type="button" class="back" id="dlgBack" hidden data-i="back">← Назад</button><button type="button" class="x" id="dlgClose" data-i-aria="close" aria-label="Закрити">✕</button></div><div id="dlgBody"></div></dialog>
+<p id="status" class="sr-only" role="status" aria-live="polite"></p>
+</body></html>
