@@ -126,3 +126,17 @@ dialog::backdrop{background:rgba(6,16,36,.65)}
 /* уточнення для широких екранів */
 @media(min-width:981px){.split .photo{position:sticky;top:24px}.waiting,#s05 #leadBtn{max-width:920px;margin-left:auto;margin-right:auto}.progbody .btn{font-size:17px;padding:12px 14px}}
 @media(max-width:700px){.wcard{aspect-ratio:5/4}}
+dialog,#dlgBody{background:#fff;color:#10243b;color-scheme:light}
+.choices{padding:0;list-style:none;margin:8px 0 20px}
+.pick{padding:12px 0;border-bottom:1px solid #dce2e6;display:grid;gap:3px;overflow-wrap:anywhere}
+.pick small{color:#435870}
+.pick .direct{display:block;color:#103c63;font-size:1.08rem;font-weight:750;padding:10px 0;text-decoration:underline;text-underline-offset:4px}
+.pick .info39{background:none;border:none;cursor:pointer;color:#28567e;padding:8px 0;text-align:left;font-size:.94rem;min-height:44px}
+.vac dd ul{padding-left:1.15em;margin:0}.vac dd li{margin-bottom:6px}
+.join39 .btn{background:#fff;color:#123b60;border:1px solid #123b60;margin-top:10px}
+
+/* Зауваження №1/6: назва в шапці у два рядки */
+.brand-name{display:flex;flex-direction:column;font-size:17px;line-height:1.25;font-weight:600}.brand-name span{white-space:nowrap}
+.steps a{color:#184d79;font-weight:700;text-decoration:underline;text-underline-offset:3px}.steps a[aria-disabled=true]{color:inherit;font-weight:400;text-decoration:none}
+@media(max-width:700px){.brand-name{font-size:12.5px}}
+@media(max-width:400px){.brand-mark{font-size:26px;padding-right:8px}.brand{gap:8px}.brand-name{font-size:11px}.lang button{font-size:16px;padding:6px 4px}}

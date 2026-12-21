@@ -34,8 +34,8 @@ window.UAGZ_PROGRAMS = Object.freeze({
    direction:'Familien-, Kinder- und Jugendbereich / Сімейний, дитячий і молодіжний напрям',
    title:{uk:'Театральне мистецтво для підлітків', de:'Theater für Jugendliche'},
    sub:{uk:'Theater für Jugendliche', de:'Improvisation und Bühne'},
-   text:{uk:'На репетиціях підлітки імпровізують, пробують себе в різних ролях і разом створюють вистави українською мовою.',
-         de:'In den Proben improvisieren Jugendliche, probieren verschiedene Rollen aus und erarbeiten gemeinsam Theaterstücke in ukrainischer Sprache.'},
+   text:{uk:'На репетиціях підлітки імпровізують, пробують себе в різних ролях і разом створюють вистави німецькою мовою.',
+         de:'In den Proben improvisieren Jugendliche, probieren verschiedene Rollen aus und erarbeiten gemeinsam Theaterstücke in deutscher Sprache.'},
    alt:{uk:'Ілюстрація: весела театральна імпровізація підлітків', de:'Illustration: fröhliche Theaterimprovisation von Jugendlichen'},
    roles:[
     {id:'lead', uk:'Керівник програми', de:'Programmleitung'},
