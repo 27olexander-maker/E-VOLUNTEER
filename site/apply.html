@@ -1,0 +1,78 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Freiwilligenantrag / Заявка волонтера · UAGZ</title><link rel="stylesheet" href="styles.css">
+<style>
+.af{max-width:720px;margin:0 auto;padding:28px 0 56px}
+.af h1{font-size:clamp(26px,4vw,36px);letter-spacing:-.02em;margin:6px 0 14px;white-space:normal}
+.af .lead{color:var(--muted);white-space:pre-line;margin:0 0 22px}
+.q{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:0 0 14px}
+.q>label,.q>legend{display:block;font-weight:700;white-space:pre-line;margin:0 0 10px;padding:0}
+.q fieldset{border:0;margin:0;padding:0}
+.q .req{color:#b42318}
+.q input[type=text],.q input[type=email],.q input[type=tel],.q input[type=date],.q textarea{width:100%;box-sizing:border-box;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.q textarea{min-height:110px;resize:vertical}
+.q input:focus,.q textarea:focus{outline:3px solid rgba(29,79,216,.25);border-color:var(--blue)}
+.opt{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointer}
+.opt input{margin-top:4px;width:18px;height:18px;flex:0 0 auto}
+.help{color:var(--muted);font-size:14px;margin:0 0 10px}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.err{color:#b42318;font-weight:700;margin:14px 0}
+.done{max-width:720px;margin:0 auto;padding:28px 0 56px}
+.done h1{font-size:clamp(26px,4vw,36px);margin:6px 0 14px;white-space:normal}
+.done .step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin:0 0 12px}
+.done .step p{margin:0}
+.tg{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:14px 28px;border-radius:12px;background:#229ED9;color:#fff;font-weight:800;font-size:20px;text-decoration:none;margin:4px 0 16px}
+.tg:hover{background:#1b8cc2}
+</style></head>
+<body><header class="top"><div class="wrap topin"><a href="https://volunteer.ua-zurich.ch/" class="brand" aria-label="UAGZ — Ukrainisches Integrations- und Gemeinschaftszentrum Zürich"><span class="brand-mark">UAGZ</span><span class="brand-name"><span>Ukrainisches Integrations- und</span><span>Gemeinschaftszentrum Zürich</span></span></a></div></header>
+<main id="main" class="wrap">
+<form id="af" class="af" novalidate>
+<h1>Freiwilligenantrag / Заявка волонтера UAGZ</h1>
+<p class="lead">Anmeldung zur freiwilligen Mitarbeit im Ukrainischen Integrations- und Gemeinschaftszentrum Zürich Verein (UAGZ).
+
+Заявка на волонтерську участь в Українському інтеграційно-громадському центрі Цюриха UAGZ.
+
+Bitte füllen Sie die erforderlichen Felder aus. UAGZ wird Sie zur Besprechung Ihrer Einsatzmöglichkeiten kontaktieren.
+Заповніть обов’язкові поля. UAGZ зв’яжеться з вами, щоб обговорити можливості волонтерської участі.</p>
+<div class="q"><label for="f1">Vor- und Nachname
+Ім’я та прізвище <span class="req">*</span></label><input id="f1" name="1" type="text" maxlength="100" autocomplete="name" required></div>
+<div class="q"><label for="f2">E-Mail-Adresse
+Адреса електронної пошти <span class="req">*</span></label><input id="f2" name="2" type="email" maxlength="254" autocomplete="email" required></div>
+<div class="q"><label for="f3">Telefonnummer (optional)
+Номер телефону (необов’язково)</label><input id="f3" name="3" type="tel" maxlength="35" autocomplete="tel"></div>
+<div class="q"><label for="f4">Wohnort (Stadt)
+Місто проживання <span class="req">*</span></label><input id="f4" name="4" type="text" maxlength="100" autocomplete="address-level2" required></div>
+<div class="q"><label for="f5">Ausbildung und beruflicher Bereich
+Освіта та професійний напрям <span class="req">*</span></label><input id="f5" name="5" type="text" maxlength="300" required></div>
+<div class="q"><label for="f6">Erfahrung, Kenntnisse und Zertifikate (optional)
+Досвід, навички та сертифікати (необов’язково)</label><textarea id="f6" name="6" maxlength="3000"></textarea></div>
+<div class="q"><fieldset id="f7"><legend>In welchen Bereichen möchten Sie mitwirken?
+У яких напрямах ви хотіли б долучитися? <span class="req">*</span></legend></fieldset></div>
+<div class="q"><fieldset id="f8"><legend>Zeitlicher Umfang pro Woche
+Орієнтовна кількість годин на тиждень <span class="req">*</span></legend></fieldset></div>
+<div class="q"><fieldset id="f9"><legend>Datenschutz und Einwilligung
+Захист даних і згода <span class="req">*</span></legend>
+<p class="help">Bitte lesen Sie vor dem Absenden die Datenschutzinformation A-01, Version 2.0: <a href="https://volunteer.ua-zurich.ch/datenschutz.html" target="_blank" rel="noopener">https://volunteer.ua-zurich.ch/datenschutz.html</a> / Перед надсиланням прочитайте інформацію про захист даних A-01, редакція 2.0: <a href="https://volunteer.ua-zurich.ch/datenschutz.html" target="_blank" rel="noopener">https://volunteer.ua-zurich.ch/datenschutz.html</a></p></fieldset></div>
+<div class="q"><label for="f10">Geburtsdatum
+Дата народження <span class="req">*</span></label><input id="f10" name="10" type="date" min="1900-01-01" required></div>
+<div class="q"><fieldset id="f11"><legend>Volljährigkeit
+Підтвердження повноліття <span class="req">*</span></legend></fieldset></div>
+<div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<p id="err" class="err" role="alert" hidden></p>
+<button id="send" class="btn btn-y" type="submit">Absenden / Подати заявку</button>
+</form>
+<section id="done" class="done" hidden aria-live="polite">
+<h1>🎉 Вітаємо! Вашу заявку до UAGZ успішно подано!</h1>
+<p>Дякуємо, що вирішили долучитися до Українського інтеграційного та громадського центру Цюриха. Далі — кілька простих кроків:</p>
+<div class="step"><p><strong>Крок 1. Підключіть Telegram просто зараз.</strong> Натисніть кнопку нижче, відкриється наш бот @UAGZ_GemeinsamBot, натисніть у ньому «Start». Telegram — наш основний канал зв’язку з волонтерами: рішення, документи й усі повідомлення ви отримуватимете саме там.</p></div>
+<a id="tg" class="tg" href="#" target="_blank" rel="noopener">Підключити Telegram</a>
+<p id="tgLater" hidden>Посилання для підключення Telegram ми надішлемо вам листом протягом кількох хвилин.</p>
+<div class="step"><p><strong>Крок 2. Перевірте пошту.</strong> Ми надіслали вам вітальний лист. Якщо його немає — загляньте в папку «Спам».</p></div>
+<div class="step"><p><strong>Крок 3. Очікуйте на розгляд.</strong> Президент UAGZ особисто розгляне вашу заявку. За потреби ми запросимо вас на коротку розмову — повідомлення прийде в Telegram.</p></div>
+<div class="step"><p><strong>Крок 4. Ознайомтеся з документами.</strong> Після позитивного рішення ви отримаєте свої документи волонтера й підтвердите кожен кнопкою «Приймаю» в Telegram.</p></div>
+<div class="step"><p><strong>Крок 5. Ласкаво просимо до команди!</strong> Після підписання угоди та короткого інструктажу ви отримаєте допуск і доступ до своєї робочої папки.</p></div>
+<p>До зустрічі в Telegram! 💙💛</p>
+</section>
+</main>
+<footer><div class="wrap footin"><span>Ukrainisches Integrations- und Gemeinschaftszentrum Zürich Verein · UAGZ</span><a href="https://volunteer.ua-zurich.ch/" rel="noopener noreferrer">volunteer.ua-zurich.ch</a></div></footer>
+<script src="config.js"></script>
+<script src="apply.js"></script>
+</body></html>
