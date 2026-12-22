@@ -4,7 +4,7 @@ const base=path.join(__dirname,'..','site');
 const read=f=>fs.readFileSync(path.join(base,f),'utf8');
 const ctx={window:{},URL};vm.runInNewContext(read('config.js'),ctx);
 const cfg=ctx.window.UAGZ_CONFIG;
-const form='https://docs.google.com/forms/d/e/1FAIpQLSd3cMh2qvbMn_Z1fRN1fqeQU43cOey8N97ZM3YjObVtjDbopw/viewform';
+const form='https://volunteer.ua-zurich.ch/apply.html';
 // 1. Чинний режим реєстрації не змінено
 assert.equal(cfg.formUrl,form);assert.equal(cfg.mode,'production');assert.equal(cfg.registrationEnabled,true);
 assert.equal(cfg.privacyUrl,'https://volunteer.ua-zurich.ch/datenschutz.html');assert.equal(cfg.codeUrl,'https://volunteer.ua-zurich.ch/kodex.html');
@@ -47,4 +47,8 @@ assert.ok(!/class="logo"|Volunteer Hub/.test(html));assert.ok(html.includes('Ukr
 // 9. Без кодів програм на сторінці і без зовнішніх ресурсів
 assert.ok(!/P0\d/.test(html));assert.ok(!/<(script|link|img)[^>]+(src|href)="https?:/.test(html));
 for(const p of [...P.active,...P.waiting])assert.ok(fs.existsSync(path.join(base,p.img)),'missing image '+p.img);
+// 10. Анкета на сайті (EV7): затверджені тексти дослівно, адреса прийому, без зовнішніх ресурсів
+const ap=read('apply.html');for(const s of ['🎉 Вітаємо! Вашу заявку до UAGZ успішно подано!','Дякуємо, що вирішили долучитися до Українського інтеграційного та громадського центру Цюриха. Далі — кілька простих кроків:','Крок 1. Підключіть Telegram просто зараз.','Натисніть кнопку нижче, відкриється наш бот @UAGZ_GemeinsamBot, натисніть у ньому «Start». Telegram — наш основний канал зв’язку з волонтерами: рішення, документи й усі повідомлення ви отримуватимете саме там.','Крок 2. Перевірте пошту.','Ми надіслали вам вітальний лист. Якщо його немає — загляньте в папку «Спам».','Крок 3. Очікуйте на розгляд.','Президент UAGZ особисто розгляне вашу заявку. За потреби ми запросимо вас на коротку розмову — повідомлення прийде в Telegram.','Крок 4. Ознайомтеся з документами.','Після позитивного рішення ви отримаєте свої документи волонтера й підтвердите кожен кнопкою «Приймаю» в Telegram.','Крок 5. Ласкаво просимо до команди!','Після підписання угоди та короткого інструктажу ви отримаєте допуск і доступ до своєї робочої папки.','До зустрічі в Telegram! 💙💛','Підключити Telegram'])assert.ok(ap.includes(s),'apply.html lacks '+s);
+assert.ok(!/<(script|link|img)[^>]+(src|href)="https?:/.test(ap));assert.match(cfg.intakeUrl,/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/);
+const aj=read('apply.js');for(const s of ['Integration / Інтеграція','Flexibel / Гнучко','Ich habe die Datenschutzinformation A-01, Version 2.0, erhalten und zur Kenntnis genommen. / Я отримав(ла) та ознайомився(лась) з інформацією про обробку даних A-01 редакції 2.0.','Ich bestätige, dass ich mindestens 18 Jahre alt bin. / Підтверджую, що мені виповнилося 18 років.',"'entry.1810883159'","'entry.574937422'"])assert.ok(aj.includes(s),'apply.js lacks '+s);
 console.log('PASS: production config unchanged, legal pages, gates, scope 01–07, program/role prefill, catalog search & empty state, UA/DE keys, approved texts, header/footer, no codes, images.');
