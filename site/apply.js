@@ -1,5 +1,5 @@
 'use strict';
-// UAGZ E-VOLUNTEER — анкета волонтера на сайті (EV7, 22.12.2026). Тексти питань і варіантів — дослівно з анкети Google Forms.
+// UAGZ E-VOLUNTEER — анкета волонтера на сайті (EV7, 22.12.2026; 1.1 — перевірка статусу, без дублікатів). Тексти питань і варіантів — дослівно з анкети Google Forms.
 (function(){
 const AREAS=['Integration / Інтеграція','Bildung und Sprachcafé / Освіта та Sprachcafé','Familien-, Kinder- und Jugendbereich / Сімейний, дитячий і молодіжний напрям','Humanitäre Hilfe / Гуманітарна допомога','Employment and career / Працевлаштування та кар’єра','Sport und Gesundheit / Спорт і здоров’я','Fundraising und Kommunikation / Фандрейзинг і комунікація','IT, Recht, Finanzen und Administration / ІТ, право, фінанси й адміністрація','Freiwilligenzentrum / Волонтерський центр'];
 const HOURS=['Bis 5 Stunden / До 5 годин','5–10 Stunden / 5–10 годин','Mehr als 10 Stunden / Понад 10 годин','Flexibel / Гнучко'];
@@ -21,6 +21,7 @@ const q=new URLSearchParams(location.search);
 const dir=q.get(P_DIRECTION);if(dir){const b=[...document.querySelectorAll('input[name="7"]')].find(x=>x.value===dir);if(b)b.checked=true;}
 const note=q.get(P_NOTE);if(note)$('f6').value=note.slice(0,3000);
 const cfg=window.UAGZ_CONFIG||{};
+let cid='';
 function fail(code){const e=$('err');e.textContent=ERR[code]||ERR.NET;e.hidden=false;e.scrollIntoView({block:'center'});}
 $('af').addEventListener('submit',async ev=>{
  ev.preventDefault();$('err').hidden=true;
@@ -30,13 +31,28 @@ $('af').addEventListener('submit',async ev=>{
  if(!$('f2').checkValidity())return fail('EMAIL');
  if(!cfg.intakeUrl)return fail('CLOSED');
  const btn=$('send');btn.disabled=true;const old=btn.textContent;btn.textContent='Wird gesendet… / Надсилаємо…';
- try{
-  const r=await fetch(cfg.intakeUrl,{method:'POST',body:JSON.stringify({v,website:val('website')}),redirect:'follow'});
-  const j=await r.json();
+ // EV7 1.1: own submission id — the same id is reused on «Absenden» again, so a lost answer never creates a second application.
+ if(!cid){const b=new Uint8Array(18);crypto.getRandomValues(b);cid=btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+ let over=false;
+ const finish=j=>{if(over)return;over=true;
   if(!j||j.ok!==true){btn.disabled=false;btn.textContent=old;return fail(j&&j.code);}
-  $('af').hidden=true;$('done').hidden=false;
+  cid='';$('af').hidden=true;$('done').hidden=false;
   if(j.telegram&&/^https:\/\/t\.me\/UAGZ_GemeinsamBot\?start=ev_[A-Za-z0-9_-]{43}$/.test(j.telegram)){$('tg').href=j.telegram;}else{$('tg').hidden=true;$('tgLater').hidden=false;}
-  window.scrollTo(0,0);
- }catch(e){btn.disabled=false;btn.textContent=old;fail('NET');}
+  window.scrollTo(0,0);};
+ // Status check (JSONP via a script tag): works even when the browser loses the answer of the POST.
+ const status=()=>new Promise(res=>{const cb='__ev7s'+Math.random().toString(36).slice(2,10),s=document.createElement('script');let t;
+  const end=v=>{clearTimeout(t);try{delete window[cb];}catch(e){window[cb]=undefined;}s.remove();res(v);};
+  window[cb]=v=>end(v);s.onerror=()=>end(null);t=setTimeout(()=>end(null),15000);
+  s.src=cfg.intakeUrl+'?op=status&cid='+encodeURIComponent(cid)+'&cb='+cb+'&t='+Date.now();document.head.appendChild(s);});
+ const poll=async()=>{const until=Date.now()+120000;await new Promise(r=>setTimeout(r,3000));
+  while(!over&&Date.now()<until){const s=await status();if(over)return;
+   if(s&&s.state==='done')return finish(s.r);
+   await new Promise(r=>setTimeout(r,4000));}
+  if(!over)finish(null);};
+ let polling=false;const startPoll=()=>{if(!polling){polling=true;poll();}};
+ const slow=setTimeout(startPoll,30000);
+ fetch(cfg.intakeUrl,{method:'POST',body:JSON.stringify({v,website:val('website'),cid}),redirect:'follow'})
+  .then(r=>r.json()).then(j=>{clearTimeout(slow);if(j&&j.pending)startPoll();else finish(j);})
+  .catch(()=>{clearTimeout(slow);startPoll();});
 });
 })();
