@@ -31,7 +31,7 @@ const i18n={
   altHero:"Illustration: Ein Team plant ein Programm an einem Tisch in Zürich",altFormat:"Illustration: Vorbereitung einer Veranstaltung",altExp:"Illustration: Treffen von Programmteilnehmenden"}
 };
 
-function respondentUrl(raw){try{const u=new URL(raw);if(u.protocol!=="https:"||u.username||u.password||u.port)return false;return u.hostname==="docs.google.com"&&/^\/forms\/d\/e\/[A-Za-z0-9_-]+\/viewform\/?$/.test(u.pathname)||u.hostname==="forms.gle"&&/^\/[A-Za-z0-9]+\/?$/.test(u.pathname);}catch{return false}}
+function respondentUrl(raw){try{const u=new URL(raw);if(u.protocol!=="https:"||u.username||u.password||u.port)return false;return u.hostname==="volunteer.ua-zurich.ch"&&u.pathname==="/apply.html"||u.hostname==="docs.google.com"&&/^\/forms\/d\/e\/[A-Za-z0-9_-]+\/viewform\/?$/.test(u.pathname)||u.hostname==="forms.gle"&&/^\/[A-Za-z0-9]+\/?$/.test(u.pathname);}catch{return false}}
 function approvedDocUrl(raw){try{const u=new URL(raw);return u.protocol==="https:"&&!u.username&&!u.password&&!u.port&&((u.hostname==="docs.google.com"&&/^\/document\/d\/e\/[A-Za-z0-9_-]+\/pub\/?$/.test(u.pathname))||(u.hostname==="volunteer.ua-zurich.ch"&&u.pathname!=="/"));}catch{return false}}
 
 const cfg=window.UAGZ_CONFIG||{};
